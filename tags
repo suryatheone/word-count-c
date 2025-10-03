@@ -1,0 +1,33 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/surya/Development/projects/personal/word-count-c/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+$(TARGET)	Makefile	/^$(TARGET): $(OBJ)$/;"	t
+%.o	Makefile	/^%.o: %.c$/;"	t
+CC	Makefile	/^CC = clang$/;"	m
+CFLAGS	Makefile	/^CFLAGS = -Wall -Wextra -Iinclude -g$/;"	m
+LDFLAGS	Makefile	/^LDFLAGS = -lbsd$/;"	m
+MAX_WORD_LEN	include/wordcount.h	/^#define MAX_WORD_LEN /;"	d
+OBJ	Makefile	/^OBJ = $(SRC:.c=.o)$/;"	m
+SRC	Makefile	/^SRC = src\/main.c src\/wordcount.c$/;"	m
+TARGET	Makefile	/^TARGET = build\/wordcount$/;"	m
+WORDCOUNT_H	include/wordcount.h	/^#define WORDCOUNT_H$/;"	d
+Word	include/wordcount.h	/^} Word;$/;"	t	typeref:struct:__anonc543a7930108
+__anonc543a7930108	include/wordcount.h	/^typedef struct {$/;"	s
+all	Makefile	/^all: $(TARGET)$/;"	t
+checkWord	src/wordcount.c	/^void checkWord(Word *words, char *word, int *count) {$/;"	f	typeref:typename:void
+clean	Makefile	/^clean:$/;"	t
+count	include/wordcount.h	/^  int count;$/;"	m	struct:__anonc543a7930108	typeref:typename:int
+main	src/main.c	/^int main(int argc, char **argv) {$/;"	f	typeref:typename:int
+printWord	src/wordcount.c	/^void printWord(Word *words, int count) {$/;"	f	typeref:typename:void
+run	Makefile	/^run: $(TARGET)$/;"	t
+wipe_buffer	src/wordcount.c	/^void wipe_buffer(char *buf, size_t size) {$/;"	f	typeref:typename:void
+word	include/wordcount.h	/^  char word[MAX_WORD_LEN];$/;"	m	struct:__anonc543a7930108	typeref:typename:char[]
+wordCount	src/wordcount.c	/^int wordCount(Word *words, char *filename, int *linecount) {$/;"	f	typeref:typename:int
