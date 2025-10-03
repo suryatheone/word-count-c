@@ -1,6 +1,0 @@
-Halo dunia
-Ini adalah contoh file teks
-Program ini menghitung jumlah kata
-Halo programming dunia
-
-Coba hitung kata yang sama dan beda
