@@ -6,3 +6,4 @@ src/*.o
 *.swp
 *~
 .DS_Store
+tags

@@ -25,7 +25,7 @@ void printWord(Word *words, int count) {
   }
 }
 
-void checkWord(Word *words, char *word, int *count) {
+void checkWord(Word *words, int max_words, char *word, int *count) {
   if (word[0] == '\0') {
     return;
   } 
@@ -37,12 +37,17 @@ void checkWord(Word *words, char *word, int *count) {
     }
   }
 
+  if (*count >= max_words) {
+    fprintf(stderr, "Warning: Maximum unique word limit reached. Some words may not be counted.\n");
+    return;
+  }
+
   strlcpy(words[*count].word, word, sizeof(words[*count].word));
   words[*count].count = 1;
   (*count)++;
 }
 
-int wordCount(Word *words, char *filename, int *linecount) {
+int wordCount(Word *words, int max_words, char *filename, int *linecount) {
   FILE *file = fopen(filename, "r");
   if (!file) {
     fprintf(stderr, "The file cannot be opened\n");
@@ -56,7 +61,7 @@ int wordCount(Word *words, char *filename, int *linecount) {
     if (isspace(c)) {
       if (i > 0) {
         buffer[i] = '\0';
-        checkWord(words, buffer, &count);
+        checkWord(words, max_words, buffer, &count);
         wipe_buffer(buffer, sizeof(buffer));
         i = 0;
       }
@@ -73,7 +78,7 @@ int wordCount(Word *words, char *filename, int *linecount) {
 
   if (i > 0) {
     buffer[i] = '\0';
-    checkWord(words, buffer, &count);
+    checkWord(words, max_words, buffer, &count);
   }
 
   *linecount = line;

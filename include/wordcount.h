@@ -8,7 +8,7 @@ typedef struct {
   int count;
 } Word;
 
-int wordCount(Word *words, char *filename, int *linecount);
+int wordCount(Word *words, int max_words, char *filename, int *linecount);
 void printWord(Word *words, int count);
 
 #endif
